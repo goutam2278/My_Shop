@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be Next Hire — এনরোলমেন্ট ও পেমেন্ট</title>
+    <!-- Tailwind CSS লোড করা হচ্ছে -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- বাংলা ফন্টের জন্য Hind Siliguri -->
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background-color: #f8fafc;
+        }
+        /* কাস্টম শ্যাডো ও এনিমেশন */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-4 text-slate-800">
+
+    <!-- ==========================================
+         ধাপ ১: প্রাইসিং ও কুপন কার্ড (স্ক্রিনশট ১ এর মতো)
+    =========================================== -->
+    <div id="step-1" class="w-full max-w-md fade-in">
+        <!-- লাল বর্ডারসহ মূল কার্ড -->
+        <div class="bg-white border-2 border-[#e61e2a] rounded-3xl p-6 sm:p-8 shadow-sm text-center">
+            <!-- মূল মূল্য -->
+            <div class="text-4xl sm:text-5xl font-bold text-[#e61e2a] mb-6 tracking-tight">৳1100</div>
+
+            <!-- কুপন বক্স -->
+            <div class="bg-[#fff7f2] border border-dashed border-[#e61e2a]/50 rounded-2xl p-3.5 sm:p-4 flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5 sm:gap-3 mb-5">
+                <div class="flex items-center gap-1.5 text-slate-700 font-semibold text-base">
+                    <span class="text-lg">🎟️</span> কুপন কোড
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl px-4 py-1.5 font-bold text-[#e61e2a] text-lg tracking-wider shadow-xs">
+                    NOV30
+                </div>
+                <button type="button" onclick="copyText('NOV30', 'কুপন কোড')" class="bg-[#e61e2a] hover:bg-[#c81621] text-white font-semibold px-4 py-2 rounded-xl text-sm transition active:scale-95 shadow-xs">
+                    কপি করুন
+                </button>
+            </div>
+
+            <!-- ডিসকাউন্ট তথ্য -->
+            <p class="text-slate-600 text-base mb-1">
+                এই কুপন চেকআউটে ব্যবহার করে <span class="text-[#e61e2a] font-bold">৳550 ছাড়</span> — মাত্র
+            </p>
+            <div class="text-2xl font-bold text-[#e61e2a] mb-4">৳550</div>
+
+            <!-- এককালীন পেমেন্ট লেখা -->
+            <p class="text-slate-600 text-sm sm:text-base mb-6">
+                এককালীন পেমেন্ট — মাসিক ফি বা হিডেন চার্জ নেই
+            </p>
+
+            <!-- এনরোল বাটন -->
+            <button type="button" onclick="goToStep(2)" class="w-full bg-[#e61e2a] hover:bg-[#c81621] text-white font-bold text-xl py-4 rounded-2xl shadow-md transition active:scale-[0.98]">
+                এখনই এনরোল করুন!
+            </button>
+        </div>
+
+        <!-- নিচের ৩টি টিক চিহ্ন দেওয়া ফিচার -->
+        <div class="mt-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-slate-700 text-sm sm:text-base font-medium">
+            <div class="flex items-center gap-1.5">
+                <span class="text-emerald-600 font-bold text-lg">✔</span> এনরোল করার সাথে সাথে অ্যাক্সেস
+            </div>
+            <div class="flex items-center gap-1.5">
+                <span class="text-emerald-600 font-bold text-lg">✔</span> লাইফটাইম অ্যাক্সেস
+            </div>
+            <div class="w-full text-center flex items-center justify-center gap-1.5">
+                <span class="text-emerald-600 font-bold text-lg">✔</span> মোবাইল দিয়েই সম্ভব
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         ধাপ ২: চেকআউট ফর্ম (স্ক্রিনশট ২ এর মতো)
+    =========================================== -->
+    <div id="step-2" class="w-full max-w-md hidden fade-in">
+        <!-- হেডিং ও সতর্কবার্তা -->
+        <div class="text-center mb-5">
+            <h1 class="text-2xl font-bold text-slate-900 mb-2">সঠিক তথ্য দিয়ে ফর্মটি পূরণ করুন</h1>
+            <p class="text-slate-600 text-sm leading-relaxed px-2">
+                <span class="text-amber-500">⚠️</span> যে ইমেইল দেবেন, সেই ইমেইল দিয়েই কোর্সের অ্যাক্সেস পাবেন — ভুল হলে অ্যাক্সেস পেতে সমস্যা হবে।
+            </p>
+        </div>
+
+        <!-- ফর্ম কার্ড -->
+        <div class="bg-white rounded-3xl p-6 shadow-md border border-slate-100">
+            <!-- পণ্যের নাম ও মোট দাম -->
+            <div class="flex justify-between items-center text-slate-700 text-base pb-3 border-b border-dashed border-slate-200 mb-3">
+                <span>Be Next Hire</span>
+                <span class="font-medium">৳1100</span>
+            </div>
+            <div id="discountRow" class="hidden flex justify-between items-center text-emerald-600 text-sm pb-3 border-b border-dashed border-slate-200 mb-3">
+                <span>কুপন ছাড় (NOV30)</span>
+                <span class="font-semibold">-৳550</span>
+            </div>
+            <div class="flex justify-between items-center text-lg font-bold mb-6">
+                <span class="text-slate-900">মোট</span>
+                <span id="checkoutTotal" class="text-[#e61e2a] text-xl">৳1100</span>
+            </div>
+
+            <!-- ফর্ম ইনপুটসমূহ -->
+            <form id="checkoutForm" onsubmit="proceedToPayment(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-800 mb-1.5">আপনার নাম <span class="text-slate-800">*</span></label>
+                    <input type="text" id="custName" required placeholder="পুরো নাম লিখুন" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-slate-800 placeholder-slate-400">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-800 mb-1.5">মোবাইল নম্বর <span class="text-slate-800">*</span></label>
+                    <input type="tel" id="custPhone" required placeholder="01XXXXXXXXX" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-slate-800 placeholder-slate-400">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-800 mb-1.5">ইমেইল অ্যাড্রেস <span class="text-slate-800">*</span></label>
+                    <input type="email" id="custEmail" required placeholder="আপনার সচল ইমেইল" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none text-slate-800 placeholder-slate-400">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold text-slate-800 mb-1.5">কুপন কোড (থাকলে)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="couponInput" placeholder="যেমন: NOV10" class="flex-1 px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#e61e2a] focus:border-[#e61e2a] outline-none text-slate-800 placeholder-slate-400 uppercase">
+                        <button type="button" onclick="applyCoupon()" class="bg-[#e61e2a] hover:bg-[#c81621] text-white font-bold px-6 rounded-xl transition active:scale-95">
+                            প্রয়োগ
+                        </button>
+                    </div>
+                    <p id="couponMsg" class="text-xs mt-1.5 hidden"></p>
+                </div>
+
+                <button type="submit" class="w-full bg-[#159a4b] hover:bg-[#11803e] text-white font-bold text-lg py-3.5 rounded-xl shadow-md transition active:scale-[0.98] mt-2">
+                    পেমেন্ট করুন (বিকাশ/নগদ) →
+                </button>
+            </form>
+
+            <div class="text-center mt-4 text-xs text-slate-500 flex items-center justify-center gap-1">
+                <span>🔒</span> আপনার তথ্য শুধু অর্ডার প্রসেসের জন্যই ব্যবহার হবে।
+            </div>
+        </div>
+
+        <button type="button" onclick="goToStep(1)" class="w-full text-center text-slate-500 hover:text-slate-700 text-sm mt-4 font-medium">
+            ← পূর্বের পেজে ফিরে যান
+        </button>
+    </div>
+
+
+    <!-- ==========================================
+         ধাপ ৩: বিকাশ/নগদ পেমেন্ট পেজ (স্ক্রিনশট ৩ এর মতো)
+    =========================================== -->
+    <div id="step-3" class="w-full max-w-md hidden fade-in">
+        <!-- পেমেন্ট মেথড সিলেক্টর (বিকাশ / নগদ টগল) -->
+        <div class="bg-white rounded-2xl p-1.5 shadow-xs border border-slate-200 flex gap-1.5 mb-3">
+            <button type="button" id="tab-bkash" onclick="switchPaymentMethod('bkash')" class="flex-1 py-2 rounded-xl font-bold text-sm transition bg-[#e2136e] text-white">
+                বিকাশ (bKash)
+            </button>
+            <button type="button" id="tab-nagad" onclick="switchPaymentMethod('nagad')" class="flex-1 py-2 rounded-xl font-bold text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200">
+                নগদ (Nagad)
+            </button>
+        </div>
+
+        <!-- মূল পেমেন্ট কার্ড -->
+        <div id="payCard" class="bg-white rounded-3xl shadow-lg border-t-4 border-[#e2136e] overflow-hidden">
+            <!-- কার্ড হেডার -->
+            <div class="px-5 py-4 border-b border-slate-100 flex justify-between items-center">
+                <div class="flex items-center gap-2.5">
+                    <div id="payLogoBadge" class="w-10 h-10 rounded-full bg-pink-50 text-[#e2136e] font-bold text-xs flex items-center justify-center border border-pink-100">
+                        বিকাশ
+                    </div>
+                    <div>
+                        <div id="payMethodTitle" class="font-bold text-slate-800 text-lg leading-tight">বিকাশ</div>
+                        <div id="payMethodSub" class="text-xs font-bold text-[#e2136e]">Payment</div>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <div class="font-bold text-slate-800 text-sm tracking-wide">BANIQ PAY</div>
+                    <div class="text-xs text-slate-400" id="invoiceId">INV-RP4LFME07D</div>
+                </div>
+            </div>
+
+            <!-- পেমেন্ট নির্দেশনা ও ধাপসমূহ -->
+            <div class="p-5 space-y-3">
+                <!-- ধাপ ১ -->
+                <div class="bg-[#f8fafc] border border-slate-100 rounded-2xl p-4 flex items-start gap-3">
+                    <span id="stepDot1" class="w-7 h-7 rounded-full bg-[#e2136e] text-white text-sm font-bold flex items-center justify-center shrink-0">১</span>
+                    <p id="step1Text" class="text-sm text-slate-700 leading-relaxed pt-0.5">
+                        <strong class="text-slate-900">বিকাশ</strong> অ্যাপ (বা USSD) খুলে <strong class="text-slate-900">“Payment”</strong> বেছে নিন।
+                    </p>
+                </div>
+
+                <!-- ধাপ ২: নম্বর কপি -->
+                <div class="bg-[#f8fafc] border border-slate-100 rounded-2xl p-4 flex items-center justify-between gap-2">
+                    <div class="flex items-start gap-3">
+                        <span id="stepDot2" class="w-7 h-7 rounded-full bg-[#e2136e] text-white text-sm font-bold flex items-center justify-center shrink-0 mt-1">২</span>
+                        <div>
+                            <div class="text-xs text-slate-500 font-medium">এই নম্বরে পাঠান</div>
+                            <div id="payNumber" class="text-xl font-bold text-slate-900 tracking-wide">01882550818</div>
+                        </div>
+                    </div>
+                    <button type="button" id="copyNumBtn" onclick="copyPaymentNumber()" class="bg-[#e2136e] hover:opacity-90 text-white font-semibold px-4 py-2 rounded-xl text-sm transition active:scale-95 shrink-0">
+                        কপি
+                    </button>
+                </div>
+
+                <!-- ধাপ ৩: টাকার পরিমাণ কপি -->
+                <div class="bg-[#f8fafc] border border-slate-100 rounded-2xl p-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-start gap-3">
+                            <span id="stepDot3" class="w-7 h-7 rounded-full bg-[#e2136e] text-white text-sm font-bold flex items-center justify-center shrink-0 mt-1">৩</span>
+                            <div>
+                                <div class="text-xs text-slate-500 font-medium">ঠিক এই পরিমাণ</div>
+                                <div id="payAmountDisplay" class="text-xl font-bold text-slate-900">৳1100</div>
+                            </div>
+                        </div>
+                        <button type="button" id="copyAmtBtn" onclick="copyAmount()" class="bg-[#e2136e] hover:opacity-90 text-white font-semibold px-4 py-2 rounded-xl text-sm transition active:scale-95 shrink-0">
+                            কপি
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-2.5 pl-10 leading-relaxed">
+                        পাঠানোর পর SMS-এ পাওয়া <strong class="text-slate-700">TrxID</strong> নিচে দিন — সাথে সাথে কনফার্ম হবে।
+                    </p>
+                </div>
+
+                <!-- টাইমার বক্স -->
+                <div class="bg-[#f0f4ff] border border-blue-100 rounded-2xl px-4 py-3 flex justify-between items-center">
+                    <div class="flex items-center gap-2 text-slate-700 font-semibold text-sm">
+                        <span class="w-2.5 h-2.5 rounded-full bg-blue-600 animate-pulse"></span>
+                        সময় বাকি
+                    </div>
+                    <div class="bg-[#ffeef2] border border-pink-200 text-[#e2136e] font-bold text-sm px-3 py-1 rounded-full flex items-center gap-1.5">
+                        <span>⏱</span> <span id="countdownTimer">10:00</span>
+                    </div>
+                </div>
+
+                <!-- TrxID সাবমিট বক্স -->
+                <form onsubmit="submitTrxId(event)" class="border border-dashed border-slate-300 rounded-2xl p-4 space-y-3 bg-white">
+                    <p class="text-xs text-slate-600">দেরি হচ্ছে? SMS-এ পাওয়া <strong class="text-slate-800">TrxID</strong> দিলেই হবে।</p>
+                    <input type="text" id="trxIdInput" required placeholder="ট্রানজেকশন আইডি দিন" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-[#e2136e] focus:border-[#e2136e] outline-none text-slate-800 uppercase placeholder:normal-case">
+                    <button type="submit" id="submitTrxBtn" class="w-full bg-[#8e95a2] hover:bg-[#e2136e] text-white font-bold py-3.5 rounded-xl transition active:scale-[0.98]">
+                        TrxID জমা দিন
+                    </button>
+                </form>
+
+                <!-- পদ্ধতি পরিবর্তন বাটন -->
+                <button type="button" onclick="goToStep(2)" class="w-full bg-[#f8fafc] hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold py-3 rounded-xl text-sm transition">
+                    ← পদ্ধতি পরিবর্তন করুন
+                </button>
+            </div>
+        </div>
+
+        <div class="text-center mt-4 text-xs text-slate-400 flex items-center justify-center gap-1">
+            <span>🔒</span> আপনার পেমেন্ট নিরাপদে পৌঁছে দিচ্ছে Baniq Pay
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         কাস্টম নোটিফিকেশন / মেসেজ বক্স (alert এর পরিবর্তে)
+    =========================================== -->
+    <div id="customModal" class="fixed inset-0 bg-black/50 backdrop-blur-xs hidden items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center">
+            <div id="modalIcon" class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mx-auto mb-3 font-bold">
+                ✓
+            </div>
+            <h3 id="modalTitle" class="text-xl font-bold text-slate-800 mb-2">সফল হয়েছে!</h3>
+            <p id="modalMessage" class="text-slate-600 text-sm whitespace-pre-line mb-5 leading-relaxed"></p>
+            <div class="flex gap-2">
+                <button type="button" onclick="closeModal()" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold py-2.5 rounded-xl transition">Done</button>
+                <a id="waLinkBtn" href="#" target="_blank" class="hidden flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-2.5 rounded-xl transition">WhatsApp-এ পাঠান</a>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==========================================
+         জাভাস্ক্রিপ্ট লজিক
+    =========================================== -->
+    <script>
+        // কনফিগারেশন (এখানে আপনার আসল নম্বরগুলো বসিয়ে নেবেন)
+        const BASE_PRICE = 1100;
+        const COUPON_CODE = "NOV30";
+        const DISCOUNT_AMOUNT = 550;
+        const BKASH_NUMBER = "01882550818";
+        const NAGAD_NUMBER = "01882550818"; // চাইলে আলাদা নগদ নম্বর দিন
+        const OWNER_WHATSAPP = "8801882550818"; // দেশের কোড 88 সহ আপনার WhatsApp নম্বর
+
+        let finalPrice = BASE_PRICE;
+        let isCouponApplied = false;
+        let currentMethod = "bkash";
+        let timerInterval = null;
+
+        // ধাপ পরিবর্তন করার ফাংশন
+        function goToStep(stepNumber) {
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.add('hidden');
+
+            document.getElementById(`step-${stepNumber}`).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (stepNumber === 3) {
+                startTimer(600); // ১০ মিনিট (৬০০ সেকেন্ড)
+            } else if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+        }
+
+        // কুপন প্রয়োগ করার ফাংশন
+        function applyCoupon() {
+            const input = document.getElementById('couponInput').value.trim().toUpperCase();
+            const msg = document.getElementById('couponMsg');
+            const discountRow = document.getElementById('discountRow');
+            const checkoutTotal = document.getElementById('checkoutTotal');
+
+            msg.classList.remove('hidden', 'text-emerald-600', 'text-[#e61e2a]');
+
+            if (input === COUPON_CODE) {
+                isCouponApplied = true;
+                finalPrice = BASE_PRICE - DISCOUNT_AMOUNT;
+                discountRow.classList.remove('hidden');
+                checkoutTotal.innerText = `৳${finalPrice}`;
+                msg.innerText = `অভিনন্দন! কুপন প্রয়োগ হয়েছে — আপনি ৳${DISCOUNT_AMOUNT} ছাড় পেয়েছেন।`;
+                msg.classList.add('text-emerald-600');
+            } else {
+                isCouponApplied = false;
+                finalPrice = BASE_PRICE;
+                discountRow.classList.add('hidden');
+                checkoutTotal.innerText = `৳${finalPrice}`;
+                msg.innerText = "সঠিক কুপন কোড দিন (যেমন: NOV30)।";
+                msg.classList.add('text-[#e61e2a]');
+            }
+        }
+
+        // চেকআউট ফর্ম সাবমিট করে পেমেন্ট পেজে যাওয়া
+        function proceedToPayment(event) {
+            event.preventDefault();
+            document.getElementById('payAmountDisplay').innerText = `৳${finalPrice}`;
+            goToStep(3);
+        }
+
+        // বিকাশ ও নগদ ট্যাব পরিবর্তন করা
+        function switchPaymentMethod(method) {
+            currentMethod = method;
+            const tabBkash = document.getElementById('tab-bkash');
+            const tabNagad = document.getElementById('tab-nagad');
+            const payCard = document.getElementById('payCard');
+            const payLogoBadge = document.getElementById('payLogoBadge');
+            const payMethodTitle = document.getElementById('payMethodTitle');
+            const payMethodSub = document.getElementById('payMethodSub');
+            const step1Text = document.getElementById('step1Text');
+            const payNumber = document.getElementById('payNumber');
+
+            const dots = [
+                document.getElementById('stepDot1'),
+                document.getElementById('stepDot2'),
+                document.getElementById('stepDot3')
+            ];
+            const buttons = [
+                document.getElementById('copyNumBtn'),
+                document.getElementById('copyAmtBtn')
+            ];
+
+            if (method === 'bkash') {
+                tabBkash.className = "flex-1 py-2 rounded-xl font-bold text-sm transition bg-[#e2136e] text-white";
+                tabNagad.className = "flex-1 py-2 rounded-xl font-bold text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200";
+                payCard.style.borderTopColor = "#e2136e";
+                payLogoBadge.innerText = "বিকাশ";
+                payLogoBadge.className = "w-10 h-10 rounded-full bg-pink-50 text-[#e2136e] font-bold text-xs flex items-center justify-center border border-pink-100";
+                payMethodTitle.innerText = "বিকাশ";
+                payMethodSub.className = "text-xs font-bold text-[#e2136e]";
+                step1Text.innerHTML = `<strong class="text-slate-900">বিকাশ</strong> অ্যাপ (বা USSD) খুলে <strong class="text-slate-900">“Payment”</strong> বেছে নিন।`;
+                payNumber.innerText = BKASH_NUMBER;
+                dots.forEach(d => d.style.backgroundColor = "#e2136e");
+                buttons.forEach(b => b.style.backgroundColor = "#e2136e");
+            } else {
+                tabNagad.className = "flex-1 py-2 rounded-xl font-bold text-sm transition bg-[#f7941d] text-white";
+                tabBkash.className = "flex-1 py-2 rounded-xl font-bold text-sm transition bg-slate-100 text-slate-600 hover:bg-slate-200";
+                payCard.style.borderTopColor = "#f7941d";
+                payLogoBadge.innerText = "নগদ";
+                payLogoBadge.className = "w-10 h-10 rounded-full bg-orange-50 text-[#f7941d] font-bold text-xs flex items-center justify-center border border-orange-100";
+                payMethodTitle.innerText = "নগদ";
+                payMethodSub.className = "text-xs font-bold text-[#f7941d]";
+                step1Text.innerHTML = `<strong class="text-slate-900">নগদ</strong> অ্যাপ (বা USSD) খুলে <strong class="text-slate-900">“Payment”</strong> বেছে নিন।`;
+                payNumber.innerText = NAGAD_NUMBER;
+                dots.forEach(d => d.style.backgroundColor = "#f7941d");
+                buttons.forEach(b => b.style.backgroundColor = "#f7941d");
+            }
+        }
+
+        // কাউন্টডাউন টাইমার
+        function startTimer(durationSeconds) {
+            if (timerInterval) clearInterval(timerInterval);
+            let time = durationSeconds;
+            const display = document.getElementById('countdownTimer');
+
+            timerInterval = setInterval(() => {
+                const minutes = String(Math.floor(time / 60)).padStart(2, '0');
+                const seconds = String(time % 60).padStart(2, '0');
+                display.innerText = `${minutes}:${seconds}`;
+                if (--time < 0) {
+                    clearInterval(timerInterval);
+                    display.innerText = "00:00";
+                }
+            }, 1000);
+        }
+
+        // টেক্সট কপি করার হেল্পার ফাংশন
+        function copyText(text, label) {
+            const tempInput = document.createElement("input");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            showModal("কপি হয়েছে!", `${label} (${text}) সফলভাবে কপি করা হয়েছে।`);
+        }
+
+        function copyPaymentNumber() {
+            const num = document.getElementById('payNumber').innerText;
+            copyText(num, currentMethod === 'bkash' ? "বিকাশ নম্বর" : "নগদ নম্বর");
+        }
+
+        function copyAmount() {
+            copyText(finalPrice.toString(), "টাকার পরিমাণ");
+        }
+
+        // TrxID জমা দেওয়া
+        function submitTrxId(event) {
+            event.preventDefault();
+            const trxId = document.getElementById('trxIdInput').value.trim().toUpperCase();
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const email = document.getElementById('custEmail').value.trim();
+            const methodLabel = currentMethod === 'bkash' ? 'বিকাশ (bKash)' : 'নগদ (Nagad)';
+
+            const waMessage = `নতুন অর্ডার ও পেমেন্ট এসেছে!\n\n` +
+                `নাম: ${name}\n` +
+                `মোবাইল: ${phone}\n` +
+                `ইমেইল: ${email}\n` +
+                `পরিমাণ: ৳${finalPrice}\n` +
+                `পদ্ধতি: ${methodLabel}\n` +
+                `TrxID: ${trxId}`;
+
+            const waUrl = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(waMessage)}`;
+
+            showModal(
+                "TrxID গ্রহণ করা হয়েছে!",
+                `ধন্যবাদ ${name}!\nআপনার ${methodLabel} পেমেন্ট (৳${finalPrice}) এবং TrxID (${trxId}) জমা হয়েছে।\n\nদ্রুত কনফার্মেশনের জন্য নিচের বাটনে ক্লিক করে WhatsApp-এ পাঠিয়ে দিন।`,
+                waUrl
+            );
+        }
+
+        // কাস্টম মডাল কন্ট্রোল
+        function showModal(title, message, waUrl = null) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMessage').innerText = message;
+            const waBtn = document.getElementById('waLinkBtn');
+
+            if (waUrl) {
+                waBtn.href = waUrl;
+                waBtn.classList.remove('hidden');
+            } else {
+                waBtn.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('customModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('customModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
